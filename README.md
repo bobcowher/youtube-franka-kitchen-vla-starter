@@ -11,7 +11,7 @@ Measured on the full 5-task dataset (34,379 steps):
 
 | Resource | Requirement | Notes |
 | --- | --- | --- |
-| **GPU** | NVIDIA Ampere+ (`bfloat16`), **12 GB+ VRAM** | Uses **12.0 GiB VRAM** at `grad_accum_steps=4` (16 GB+ recommended; 12 GB GPUs can use `grad_accum_steps=8`). ~3.5 hours for 5,000 steps on an RTX 3090. |
+| **GPU** | NVIDIA Ampere+ (`bfloat16`), **12 GB+ VRAM** | Uses **12.0 GiB VRAM** at `grad_accum_steps=4` (16 GB+ recommended; 12 GB GPUs can use `grad_accum_steps=8`). ~6.5 hours for 10,000 steps on an RTX 3090. |
 | **RAM** | **32 GB minimum** (48–64 GB recommended) | Full 5-task frame buffer uses ~29 GB RSS. Use `--tasks microwave` below to train on 16 GB RAM. |
 | **Disk** | **~30 GB free** | ~17 GB dataset, ~1 GB SmolVLM2 weights, ~7 GB Python environment, ~66 MB per checkpoint. |
 
@@ -49,7 +49,7 @@ python scripts/setup_smolvlm2.py
 | `scripts/setup_smolvlm2.py` | Pre-downloads SmolVLM2-500M weights |
 
 ### We'll write together in the series
-- `vlm.py` — `LoRALinear` + `add_lora` from scratch, `OutputHead`, `VisionLanguageModel` (joint binning, cached vision pass, scene-only `done_head`, trainable-only checkpoints)
+- `vla.py` — `LoRALinear` + `add_lora` from scratch, `OutputHead`, `VLA` (joint binning, cached vision pass, scene-only `done_head`, trainable-only checkpoints)
 - `agent.py` — masked action chunk loss, class-balanced done loss, 2-group Adam + warmup/cosine LR, training loop, action-chunk rollout & eval
 - `scripts/train.py` — training entrypoint
 - `scripts/test.py` — single-task visual rollout CLI
